@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevOps Roadmap</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Arial','Helvetica Neue',sans-serif; background: #f5f4f0; color: #1a1a1a; font-size: 14px; line-height: 1.5; }
+
+.app-tabs { display: flex; background: #fff; border-bottom: 2px solid #1a1a1a; position: sticky; top: 0; z-index: 100; }
+.app-tab { padding: 12px 24px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; color: #aaa; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: color 0.15s; }
+.app-tab:hover { color: #1a1a1a; }
+.app-tab.active { color: #1a1a1a; border-bottom-color: #1a1a1a; }
+
+.page { max-width: 900px; margin: 0 auto; background: #fff; min-height: 100vh; }
+
+/* NAVBAR */
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 28px; border-bottom: 1px solid #e0ddd8; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #888; }
+.active-phase { display: flex; align-items: center; gap: 8px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: #c0392b; flex-shrink: 0; }
+
+/* PHASE NAV */
+.phase-nav { display: flex; border-bottom: 1px solid #e0ddd8; }
+.phase-nav-item { flex: 1; padding: 10px 8px 8px; text-align: center; font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; border-right: 1px solid #e0ddd8; cursor: pointer; color: #bbb; user-select: none; transition: background 0.15s; position: relative; }
+.phase-nav-item:last-child { border-right: none; }
+.phase-nav-item:hover { background: #f5f4f0; }
+.phase-nav-item.current { background: #1a1a1a; color: #fff; }
+.phase-nav-item.done { color: #27ae60; }
+.phase-nav-num { font-size: 18px; font-weight: 700; display: block; margin-bottom: 2px; line-height: 1; }
+.phase-progress-bar { height: 3px; background: #f0ede8; margin-top: 6px; border-radius: 2px; overflow: hidden; }
+.phase-progress-fill { height: 100%; background: #27ae60; border-radius: 2px; transition: width 0.4s; }
+.phase-nav-item.current .phase-progress-bar { background: rgba(255,255,255,0.2); }
+.phase-nav-item.current .phase-progress-fill { background: #fff; }
+
+/* SLIDES */
+.slide { display: none; }
+.slide.active { display: block; }
+
+.phase-hero { padding: 32px 28px 24px; border-bottom: 1px solid #e0ddd8; }
+.phase-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: #c0392b; margin-bottom: 10px; }
+.phase-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 12px; }
+.phase-number { font-size: 72px; font-weight: 900; line-height: 1; color: #1a1a1a; letter-spacing: -3px; }
+.phase-slash { font-size: 72px; font-weight: 300; line-height: 1; color: #bbb; letter-spacing: -3px; }
+.phase-title-block { padding-top: 8px; }
+.phase-title { font-size: 28px; font-weight: 700; line-height: 1.15; margin-bottom: 8px; }
+.phase-subtitle { font-size: 13px; color: #555; max-width: 400px; line-height: 1.6; }
+
+.meta-row { display: grid; grid-template-columns: 1fr 1fr 1fr; border: 1px solid #e0ddd8; margin: 0 28px; }
+.meta-cell { padding: 14px 16px; border-right: 1px solid #e0ddd8; }
+.meta-cell:last-child { border-right: none; }
+.meta-label { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: #999; margin-bottom: 4px; }
+.meta-value { font-size: 16px; font-weight: 700; }
+.meta-bar { height: 4px; background: #f0ede8; border-radius: 2px; margin-top: 6px; overflow: hidden; }
+.meta-bar-fill { height: 100%; background: #27ae60; border-radius: 2px; transition: width 0.4s; }
+
+.body-grid { display: grid; grid-template-columns: 1fr; margin: 0 28px; border: 1px solid #e0ddd8; border-top: none; margin-bottom: 28px; }
+.topics-col { padding: 18px 0; }
+.topics-header { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: #999; padding: 0 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+.topics-hint { font-size: 9px; color: #bbb; letter-spacing: 0; text-transform: none; }
+
+.topic-item { padding: 12px 16px; border-bottom: 1px solid #f0ede8; cursor: pointer; transition: background 0.12s; }
+.topic-item:last-child { border-bottom: none; }
+.topic-item:hover { background: #fafaf8; }
+.topic-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.topic-week { font-size: 10px; color: #c0392b; letter-spacing: 0.05em; font-weight: 600; }
+.topic-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; line-height: 1.3; }
+.topic-desc { font-size: 11.5px; color: #666; line-height: 1.55; }
+.topic-tag { display: inline-block; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: #888; background: #f5f4f0; padding: 2px 6px; margin-top: 4px; margin-right: 4px; }
+.topic-note { font-size: 11px; color: #c0392b; margin-top: 6px; font-style: italic; }
+
+.topic-done .topic-week { color: #27ae60; }
+.topic-done .topic-title { color: #777; }
+.topic-muted .topic-week { color: #aaa; }
+.topic-muted .topic-title { color: #999; }
+.topic-muted .topic-desc { color: #aaa; }
+
+.badge { display: inline-block; font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 7px; border-radius: 2px; }
+.badge-done { background: #eafaf0; color: #27ae60; }
+.badge-active { background: #fef0ee; color: #c0392b; }
+.badge-next { background: #f5f4f0; color: #999; }
+
+.page-counter { display: flex; justify-content: space-between; padding: 12px 28px; font-size: 10px; color: #aaa; letter-spacing: 0.08em; border-top: 1px solid #e0ddd8; }
+
+/* TIMELINE */
+.timeline-section { margin: 0 28px 28px; border: 1px solid #e0ddd8; }
+.timeline-header { padding: 14px 16px; border-bottom: 1px solid #e0ddd8; display: flex; justify-content: space-between; align-items: center; }
+.timeline-header h3 { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: #999; }
+.timeline-empty { padding: 20px 16px; font-size: 12px; color: #bbb; }
+.timeline-event { padding: 12px 16px; border-bottom: 1px solid #f0ede8; display: flex; gap: 12px; align-items: flex-start; }
+.timeline-event:last-child { border-bottom: none; }
+.timeline-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+.event-done { background: #27ae60; }
+.event-current { background: #c0392b; }
+.event-upcoming { background: #aaa; }
+.event-note { background: #3b82f6; }
+.timeline-body { flex: 1; }
+.timeline-desc { font-size: 12px; color: #333; margin-bottom: 2px; }
+.timeline-time { font-size: 10px; color: #bbb; }
+.timeline-topic { font-size: 10px; color: #888; margin-top: 2px; }
+
+/* MODAL */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.3); z-index: 200; align-items: center; justify-content: center; }
+.modal-overlay.open { display: flex; }
+.modal { background: #fff; border-radius: 12px; padding: 24px; width: 360px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); }
+.modal h3 { font-size: 1rem; font-weight: 700; line-height: 1.3; }
+.modal-week { font-size: 0.8rem; color: #c0392b; font-weight: 600; }
+.modal-status-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.modal-btn { padding: 10px 14px; border-radius: 8px; border: 1px solid #e0e0e0; background: #fff; font-size: 0.85rem; cursor: pointer; transition: background 0.12s; text-align: center; }
+.modal-btn:hover { background: #f5f5f5; }
+.btn-done  { background: #eafaf0; border-color: #27ae60; color: #27ae60; font-weight: 600; }
+.btn-current { background: #fef0ee; border-color: #c0392b; color: #c0392b; font-weight: 600; }
+.btn-upcoming { color: #888; }
+.modal-divider { height: 1px; background: #f0f0f0; }
+.modal-note-label { font-size: 0.8rem; color: #888; }
+.modal-note-row { display: flex; gap: 8px; }
+.modal-note-row textarea { flex: 1; padding: 8px 10px; border: 1px solid #e0e0e0; border-radius: 8px; font-size: 0.85rem; font-family: inherit; resize: none; outline: none; }
+.modal-note-row textarea:focus { border-color: #aaa; }
+.modal-save-note { padding: 8px 14px; background: #1a1a1a; color: #fff; border: none; border-radius: 8px; font-size: 0.85rem; cursor: pointer; align-self: flex-end; white-space: nowrap; }
+.modal-cancel { font-size: 0.8rem; color: #aaa; cursor: pointer; text-align: center; }
+.modal-cancel:hover { color: #333; }
+
+.loading { padding: 60px 28px; text-align: center; color: #aaa; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<div class="app-tabs">
+  <a href="/" class="app-tab">📋 Трекер</a>
+  <a href="/roadmap" class="app-tab active">🗺 Роадмап</a>
+</div>
+
+<div class="page">
+  <div class="navbar">
+    <div class="active-phase">
+      <span class="dot" id="nav-dot"></span>
+      <span id="nav-title">Загрузка...</span>
+    </div>
+    <span id="nav-weeks"></span>
+  </div>
+
+  <div class="phase-nav" id="phase-nav"></div>
+  <div id="slides-container"><div class="loading">Загрузка роадмапа...</div></div>
+</div>
+
+<!-- Модалка -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-week" id="modal-week"></div>
+    <h3 id="modal-title"></h3>
+    <div class="modal-status-btns">
+      <button class="modal-btn btn-done" id="btn-done">✓ Готово</button>
+      <button class="modal-btn btn-current" id="btn-current">▶ Сейчас учу</button>
+      <button class="modal-btn btn-upcoming" id="btn-upcoming">↺ В очереди</button>
+      <button class="modal-btn modal-cancel" id="btn-cancel">Отмена</button>
+    </div>
+    <div class="modal-divider"></div>
+    <div class="modal-note-label">Заметка к теме</div>
+    <div class="modal-note-row">
+      <textarea id="modal-note" rows="2" placeholder="Что важно запомнить, что было сложно..."></textarea>
+      <button class="modal-save-note" id="btn-save-note">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let roadmapData = null;
+let currentPhase = 1;
+let selectedTopicId = null;
+const PHASE_LABELS = ['FOUNDATION','DATA','CONTAINERS','ORCHESTRATE','PRODUCTION'];
+
+async function loadRoadmap() {
+  const res = await fetch('/api/roadmap');
+  roadmapData = await res.json();
+  currentPhase = roadmapData.current_phase;
+  renderNav();
+  renderSlides();
+  updateNavbar();
+  await renderTimeline();
+}
+
+function pct(topics) {
+  if (!topics.length) return 0;
+  return Math.round(topics.filter(t => t.status === 'done').length / topics.length * 100);
+}
+
+function renderNav() {
+  const nav = document.getElementById('phase-nav');
+  nav.innerHTML = '';
+  roadmapData.phases.forEach(p => {
+    const div = document.createElement('div');
+    div.className = 'phase-nav-item';
+    div.dataset.phase = p.phase;
+    if (p.phase === currentPhase) div.classList.add('current');
+    else if (p.status === 'done') div.classList.add('done');
+    const progress = pct(p.topics);
+    div.innerHTML = `
+      <span class="phase-nav-num">0${p.phase}</span>
+      ${PHASE_LABELS[p.phase-1]}
+      <div class="phase-progress-bar"><div class="phase-progress-fill" style="width:${progress}%"></div></div>`;
+    div.addEventListener('click', () => goTo(p.phase));
+    nav.appendChild(div);
+  });
+}
+
+function badgeFor(status) {
+  if (status === 'done')    return '<span class="badge badge-done">✓ ГОТОВО</span>';
+  if (status === 'current') return '<span class="badge badge-active">▶ СЕЙЧАС</span>';
+  return '<span class="badge badge-next">ДАЛЕЕ</span>';
+}
+function topicClass(status) {
+  if (status === 'done')    return 'topic-done';
+  if (status === 'current') return '';
+  return 'topic-muted';
+}
+
+function renderSlides() {
+  const container = document.getElementById('slides-container');
+  container.innerHTML = '';
+
+  roadmapData.phases.forEach(p => {
+    const done = p.topics.filter(t => t.status === 'done').length;
+    const progress = pct(p.topics);
+
+    const slide = document.createElement('div');
+    slide.className = 'slide' + (p.phase === currentPhase ? ' active' : '');
+    slide.id = 'phase-' + p.phase;
+
+    slide.innerHTML = `
+      <div class="phase-hero">
+        <div class="phase-label">ФАЗА 0${p.phase} · ${PHASE_LABELS[p.phase-1]}</div>
+        <div class="phase-header">
+          <div style="display:flex;align-items:flex-start;">
+            <span class="phase-number">0${p.phase}</span><span class="phase-slash">/</span>
+          </div>
+          <div class="phase-title-block">
+            <div class="phase-title">${p.title}</div>
+            <div class="phase-subtitle">${p.subtitle}</div>
+          </div>
+        </div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-cell">
+          <div class="meta-label">Таймлайн</div>
+          <div class="meta-value">${p.weeks}</div>
+        </div>
+        <div class="meta-cell">
+          <div class="meta-label">Длительность</div>
+          <div class="meta-value">${p.duration}</div>
+        </div>
+        <div class="meta-cell">
+          <div class="meta-label">Прогресс</div>
+          <div class="meta-value">${done} / ${p.topics.length}</div>
+          <div class="meta-bar"><div class="meta-bar-fill" style="width:${progress}%"></div></div>
+        </div>
+      </div>
+      <div class="body-grid">
+        <div class="topics-col">
+          <div class="topics-header">
+            <span>ТЕМЫ ФАЗЫ</span>
+            <span class="topics-hint">← нажми чтобы обновить статус</span>
+          </div>
+          ${p.topics.map(t => `
+            <div class="topic-item ${topicClass(t.status)}" data-id="${t.id}">
+              <div class="topic-meta">
+                <span class="topic-week">${t.week_label}</span>
+                ${badgeFor(t.status)}
+              </div>
+              <div class="topic-title">${t.title}</div>
+              <div class="topic-desc">${t.description || ''}</div>
+              ${t.tags ? `<span class="topic-tag">// ${t.tags}</span>` : ''}
+              ${t.note ? `<div class="topic-note">💬 ${t.note}</div>` : ''}
+            </div>`).join('')}
+        </div>
+      </div>
+      <div class="page-counter">
+        <span>Фаза 0${p.phase} · ${PHASE_LABELS[p.phase-1]} · ${p.weeks}</span>
+        <span>0${p.phase} / 05</span>
+      </div>`;
+
+    slide.querySelectorAll('.topic-item').forEach(el => {
+      el.addEventListener('click', () => openModal(parseInt(el.dataset.id)));
+    });
+    container.appendChild(slide);
+  });
+
+  // Timeline добавляем в конец текущего слайда
+  renderTimelineInSlide();
+}
+
+async function renderTimelineInSlide() {
+  const slide = document.getElementById('phase-' + currentPhase);
+  if (!slide) return;
+
+  const res = await fetch('/api/roadmap/events?limit=15');
+  const events = await res.json();
+
+  // Фильтруем события текущей фазы
+  const phase = roadmapData.phases.find(p => p.phase === currentPhase);
+  const phaseTopicIds = new Set(phase.topics.map(t => t.id));
+  const phaseEvents = events.filter(e => e.topic_id && phaseTopicIds.has(e.topic_id));
+
+  const section = document.createElement('div');
+  section.className = 'timeline-section';
+
+  const allEvents = events.slice(0, 10);
+
+  if (!allEvents.length) {
+    section.innerHTML = `
+      <div class="timeline-header"><h3>Хронология изменений</h3></div>
+      <div class="timeline-empty">Пока нет событий — обновляй статусы тем выше</div>`;
+  } else {
+    const items = allEvents.map(e => {
+      const dotClass = { done: 'event-done', current: 'event-current', upcoming: 'event-upcoming' }[e.event_type] || 'event-note';
+      const time = e.created_at ? e.created_at.slice(0, 16).replace('T', ' ') : '';
+      return `
+        <div class="timeline-event">
+          <div class="timeline-dot ${dotClass}"></div>
+          <div class="timeline-body">
+            <div class="timeline-desc">${e.description}</div>
+            <div class="timeline-time">${time}</div>
+          </div>
+        </div>`;
+    }).join('');
+
+    section.innerHTML = `
+      <div class="timeline-header">
+        <h3>Хронология изменений</h3>
+        <span style="font-size:9px;color:#bbb;letter-spacing:0.08em">${allEvents.length} событий</span>
+      </div>
+      ${items}`;
+  }
+
+  slide.appendChild(section);
+}
+
+async function renderTimeline() {
+  await renderTimelineInSlide();
+}
+
+function goTo(n) {
+  document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+  currentPhase = n;
+  document.getElementById('phase-' + n).classList.add('active');
+
+  document.querySelectorAll('.phase-nav-item').forEach(el => {
+    const p = roadmapData.phases.find(ph => ph.phase === parseInt(el.dataset.phase));
+    el.classList.remove('current', 'done');
+    if (parseInt(el.dataset.phase) === n) el.classList.add('current');
+    else if (p && p.status === 'done') el.classList.add('done');
+  });
+  updateNavbar();
+  window.scrollTo(0, 0);
+}
+
+function updateNavbar() {
+  const phase = roadmapData.phases.find(p => p.phase === currentPhase);
+  document.getElementById('nav-title').textContent = `ФАЗА 0${currentPhase} · ${PHASE_LABELS[currentPhase-1]}`;
+  document.getElementById('nav-weeks').textContent = phase.weeks.toUpperCase();
+  const dotColors = { done: '#27ae60', current: '#c0392b', upcoming: '#888' };
+  document.getElementById('nav-dot').style.background = dotColors[phase.status] || '#888';
+}
+
+// --- Модалка ---
+function openModal(topicId) {
+  selectedTopicId = topicId;
+  const topic = roadmapData.phases.flatMap(p => p.topics).find(t => t.id === topicId);
+  document.getElementById('modal-title').textContent = topic.title;
+  document.getElementById('modal-week').textContent = topic.week_label;
+  document.getElementById('modal-note').value = topic.note || '';
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  selectedTopicId = null;
+}
+async function updateTopic(status) {
+  const note = document.getElementById('modal-note').value.trim() || null;
+  await fetch(`/api/roadmap/topics/${selectedTopicId}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ status, note }),
+  });
+  closeModal();
+  await loadRoadmap();
+}
+
+document.getElementById('btn-done').addEventListener('click', () => updateTopic('done'));
+document.getElementById('btn-current').addEventListener('click', () => updateTopic('current'));
+document.getElementById('btn-upcoming').addEventListener('click', () => updateTopic('upcoming'));
+document.getElementById('btn-cancel').addEventListener('click', closeModal);
+document.getElementById('btn-save-note').addEventListener('click', async () => {
+  const note = document.getElementById('modal-note').value.trim() || null;
+  await fetch(`/api/roadmap/topics/${selectedTopicId}`, {
+    method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ note }),
+  });
+  closeModal();
+  await loadRoadmap();
+});
+document.getElementById('modal').addEventListener('click', e => {
+  if (e.target === document.getElementById('modal')) closeModal();
+});
+
+loadRoadmap();
+</script>
+</body>
+</html>

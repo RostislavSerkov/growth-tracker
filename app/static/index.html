@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Growth Tracker</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-tabs">
+    <a href="/" class="app-tab active">📋 Трекер</a>
+    <a href="/roadmap" class="app-tab">🗺 Роадмап</a>
+  </div>
+  <div class="container">
+    <header>
+      <h1>Growth Tracker</h1>
+      <span id="today-date" class="date"></span>
+      <span id="day-status" class="day-status"></span>
+    </header>
+
+    <!-- Настроение -->
+    <section class="card">
+      <h2>Настроение сегодня</h2>
+      <div class="mood-buttons">
+        <button class="mood-btn" data-score="1">1</button>
+        <button class="mood-btn" data-score="2">2</button>
+        <button class="mood-btn" data-score="3">3</button>
+        <button class="mood-btn" data-score="4">4</button>
+        <button class="mood-btn" data-score="5">5</button>
+      </div>
+      <div class="mood-labels"><span>плохо</span><span>отлично</span></div>
+      <textarea id="mood-comment" placeholder="Комментарий (необязательно)" rows="2"></textarea>
+      <button class="btn-primary" id="save-mood">Сохранить настроение</button>
+      <p id="mood-saved" class="saved-msg"></p>
+    </section>
+
+    <!-- Привычки -->
+    <section class="card">
+      <h2>Привычки</h2>
+      <ul id="habit-list"></ul>
+      <div class="add-task">
+        <input type="text" id="habit-emoji" placeholder="✓" style="width:48px;text-align:center;flex-shrink:0" maxlength="2" />
+        <input type="text" id="habit-input" placeholder="Новая привычка..." />
+        <button class="btn-primary" id="add-habit-btn">+</button>
+      </div>
+    </section>
+
+    <!-- Планировщик -->
+    <section class="card">
+      <h2>Планировщик</h2>
+
+      <div class="planner-row">
+        <select id="template-select">
+          <option value="">— без шаблона —</option>
+        </select>
+        <button class="btn-primary" id="generate-plan-btn">⚡ Сгенерировать план</button>
+      </div>
+      <p id="generate-msg" class="saved-msg"></p>
+
+      <div class="templates-manager">
+        <details>
+          <summary class="templates-toggle">Управление шаблонами</summary>
+          <div class="templates-body">
+            <div id="templates-list"></div>
+            <div class="add-task" style="margin-top:10px">
+              <input type="text" id="tmpl-emoji" placeholder="📋" style="width:48px;text-align:center;flex-shrink:0" maxlength="2" />
+              <input type="text" id="tmpl-name" placeholder="Название шаблона..." />
+              <button class="btn-primary" id="add-tmpl-btn">+</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Задачи -->
+    <section class="card">
+      <h2>Задачи на сегодня</h2>
+      <ul id="task-list"></ul>
+      <div class="add-task-form">
+        <div class="add-task">
+          <input type="text" id="task-input" placeholder="Новая задача..." />
+          <input type="time" id="task-time" style="width:100px;flex-shrink:0" />
+          <select id="task-priority" style="flex-shrink:0">
+            <option value="1">🔴 Высокий</option>
+            <option value="2" selected>🟡 Средний</option>
+            <option value="3">🟢 Низкий</option>
+          </select>
+          <button class="btn-primary" id="add-task-btn">+</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Итог дня -->
+    <section class="card">
+      <h2>Итог дня</h2>
+      <label class="summary-label">Что сделал</label>
+      <textarea id="summary-done" placeholder="Что удалось сделать сегодня..." rows="2"></textarea>
+      <label class="summary-label">Что не понял</label>
+      <textarea id="summary-unclear" placeholder="Что осталось непонятным..." rows="2"></textarea>
+      <label class="summary-label">На завтра</label>
+      <textarea id="summary-tomorrow" placeholder="Что перенести на завтра..." rows="2"></textarea>
+      <label class="summary-label">Лёг спать в</label>
+      <input type="time" id="summary-sleep" />
+      <button class="btn-primary" id="save-summary">Сохранить итог</button>
+      <p id="summary-saved" class="saved-msg"></p>
+    </section>
+
+    <!-- График -->
+    <section class="card">
+      <h2>Настроение за 7 дней</h2>
+      <canvas id="mood-chart" width="600" height="160"></canvas>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
